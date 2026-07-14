@@ -1,0 +1,37 @@
+.env
+
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+
+# Test artifacts and coverage profiles
+*.out
+*.test
+*.prof
+*.coverprofile
+coverage.txt
+profile.cov
+
+# Go workspace files (should not be shared)
+go.work
+go.work.sum
+
+# Dependency directories
+# Un-comment if you are explicitly using and committing vendored dependencies
+# vendor/
+
+# Local environment variables and secrets
+.env
+.env.local
+
+# IDEs and text editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
