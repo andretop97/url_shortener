@@ -48,7 +48,9 @@ func TestMain(m *testing.M) {
 		log.Fatalf("Failed to get database connection string: %v", err)
 	}
 
-	if err := pgRepository.MigrateDatabase(dbConnectionString); err != nil {
+	migrationDir := "file://../../../migrations"
+
+	if err := pgRepository.MigrateDatabase(dbConnectionString+"sslmode=disable", migrationDir); err != nil {
 		log.Fatalf("Failed to migrate database: %v", err)
 	}
 

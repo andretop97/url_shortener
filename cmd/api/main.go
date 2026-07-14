@@ -34,7 +34,13 @@ func main() {
 
 	linkRepository := repository.NewLinkRepository(pool)
 
-	err = repository.MigrateDatabase(databaseUrl)
+	migrationDir := os.Getenv("MIGRATION_DIR")
+
+	if migrationDir == "" {
+		slog.Error("Erro ao recuperar configs das migrations")
+		return
+	}
+	err = repository.MigrateDatabase(databaseUrl, migrationDir)
 	if err != nil {
 		if err != migrate.ErrNoChange {
 			slog.Error("Erro ao realziar as migrações")
